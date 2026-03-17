@@ -1,0 +1,10 @@
+_name: "Media"
+
+fist:        pause_music
+open_hand:   play_music
+thumb_up:    volume_up
+thumb_down:  volume_down
+point_right: next_track
+point_left:  prev_track
+victory:     switch_profile
+pinch:       mouse_mode_on
