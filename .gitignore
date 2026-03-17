@@ -1,0 +1,6 @@
+# .venv is the local virtual environment — never commit it
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+hand_landmarker.task
