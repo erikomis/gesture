@@ -1,0 +1,21 @@
+# Gesture mappings live in profiles/media.yaml and profiles/system.yaml
+# Add more YAML files to profiles/ to create additional profiles.
+# Switch between profiles with the 'victory' gesture.
+
+# Seconds before the same gesture can fire again
+cooldown: 2.0
+
+# Consecutive frames that must show the same gesture before it triggers
+# Increase to reduce false positives; decrease for faster response
+stability_frames: 6
+
+camera:
+  device_id: 0
+  width: 640
+  height: 480
+  fps: 30
+
+detection:
+  min_detection_confidence: 0.7
+  min_tracking_confidence: 0.7
+  max_num_hands: 1
