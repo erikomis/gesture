@@ -1,0 +1,11 @@
+_name: "System"
+
+fist:        lock_screen
+open_hand:   screenshot
+thumb_up:    brightness_up
+thumb_down:  brightness_down
+point_right: next_tab
+point_left:  prev_tab
+victory:     switch_profile
+rock:        open_browser
+pinch:       mouse_mode_on
