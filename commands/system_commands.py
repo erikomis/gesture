@@ -35,6 +35,9 @@ def brightness_up():
             ["osascript", "-e", "tell application \"System Events\" to key code 113"],
             check=False,
         )
+    else:
+        import pyautogui
+        pyautogui.press("brightnessup")
 
 
 def brightness_down():
@@ -44,6 +47,9 @@ def brightness_down():
             ["osascript", "-e", "tell application \"System Events\" to key code 107"],
             check=False,
         )
+    else:
+        import pyautogui
+        pyautogui.press("brightnessdown")
 
 
 def screenshot():
@@ -84,3 +90,44 @@ def lock_screen():
         subprocess.run(["rundll32.exe", "user32.dll,LockWorkStation"], check=False)
     else:
         subprocess.run(["gnome-screensaver-command", "--lock"], check=False)
+
+
+def scroll_up():
+    import pyautogui
+    pyautogui.scroll(5)
+
+
+def scroll_down():
+    import pyautogui
+    pyautogui.scroll(-5)
+
+
+def mission_control():
+    """Open Mission Control (macOS only)."""
+    if platform.system() == "Darwin":
+        # Ctrl+Up is the default Mission Control shortcut
+        subprocess.run(
+            ["osascript", "-e",
+             "tell application \"System Events\" to key code 126 using {control down}"],
+            check=False,
+        )
+
+
+def next_space():
+    """Switch to the next Space/desktop (macOS only)."""
+    if platform.system() == "Darwin":
+        subprocess.run(
+            ["osascript", "-e",
+             "tell application \"System Events\" to key code 124 using {control down}"],
+            check=False,
+        )
+
+
+def prev_space():
+    """Switch to the previous Space/desktop (macOS only)."""
+    if platform.system() == "Darwin":
+        subprocess.run(
+            ["osascript", "-e",
+             "tell application \"System Events\" to key code 123 using {control down}"],
+            check=False,
+        )

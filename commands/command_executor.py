@@ -1,5 +1,5 @@
 import logging
-from commands import spotify_commands, system_commands
+from . import spotify_commands, system_commands
 
 logger = logging.getLogger(__name__)
 
@@ -25,6 +25,13 @@ COMMAND_MAP = {
     # System
     "screenshot":      system_commands.screenshot,
     "lock_screen":     system_commands.lock_screen,
+    # Scroll
+    "scroll_up":       system_commands.scroll_up,
+    "scroll_down":     system_commands.scroll_down,
+    # Workspace (macOS)
+    "mission_control": system_commands.mission_control,
+    "next_space":      system_commands.next_space,
+    "prev_space":      system_commands.prev_space,
 }
 
 
