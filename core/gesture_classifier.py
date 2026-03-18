@@ -65,11 +65,14 @@ class GestureClassifier:
         # scale * 0.3 filters out "finger pointing up" from "finger pointing sideways".
         if fingers_up == [True, False, False, False]:
             dx = lm[8].x - lm[5].x   # tip.x - MCP.x
+            dy = lm[8].y - lm[5].y   # tip.y - MCP.y (negative = pointing up)
             if dx > scale * 0.30:
                 return "point_right"
             if dx < -scale * 0.30:
                 return "point_left"
-            # Finger is pointing up — no horizontal command
+            # Finger pointing straight up (clear vertical displacement, minimal horizontal)
+            if dy < -scale * 0.30:
+                return "point_up"
             return None
 
         return None

@@ -29,8 +29,15 @@ _CONNECTIONS = [
 def _ensure_model():
     if not os.path.exists(MODEL_PATH):
         logger.info("Downloading hand landmarker model (~4 MB)...")
-        urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
-        logger.info("Model saved to %s", MODEL_PATH)
+        try:
+            urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
+            logger.info("Model saved to %s", MODEL_PATH)
+        except Exception as exc:
+            if os.path.exists(MODEL_PATH):
+                os.remove(MODEL_PATH)
+            raise RuntimeError(
+                f"Failed to download hand landmarker model from {MODEL_URL}: {exc}"
+            ) from exc
 
 
 class _LandmarkWrapper:
