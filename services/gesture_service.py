@@ -13,20 +13,25 @@ logger = logging.getLogger(__name__)
 
 # Human-readable labels and icons shown in macOS notifications
 _NOTIFICATION_LABELS: dict[str, tuple[str, str]] = {
-    "play_music":      ("▶",  "Playing"),
-    "pause_music":     ("⏸",  "Paused"),
-    "next_track":      ("⏭",  "Next Track"),
-    "prev_track":      ("⏮",  "Previous Track"),
-    "volume_up":       ("🔊", "Volume Up"),
-    "volume_down":     ("🔉", "Volume Down"),
-    "open_spotify":    ("🎵", "Opening Spotify"),
-    "open_browser":    ("🌐", "Opening Browser"),
-    "lock_screen":     ("🔒", "Locking Screen"),
-    "screenshot":      ("📸", "Screenshot Saved to Desktop"),
-    "brightness_up":   ("☀️", "Brightness Up"),
-    "brightness_down": ("🌙", "Brightness Down"),
-    "next_tab":        ("→",  "Next Tab"),
-    "prev_tab":        ("←",  "Previous Tab"),
+    "play_music":        ("▶",  "Playing"),
+    "pause_music":       ("⏸",  "Paused"),
+    "next_track":        ("⏭",  "Next Track"),
+    "prev_track":        ("⏮",  "Previous Track"),
+    "volume_up":         ("🔊", "Volume Up"),
+    "volume_down":       ("🔉", "Volume Down"),
+    "open_spotify":      ("🎵", "Opening Spotify"),
+    "open_browser":      ("🌐", "Opening Browser"),
+    "lock_screen":       ("🔒", "Locking Screen"),
+    "screenshot":        ("📸", "Screenshot Saved to Desktop"),
+    "brightness_up":     ("☀️", "Brightness Up"),
+    "brightness_down":   ("🌙", "Brightness Down"),
+    "next_tab":          ("→",  "Next Tab"),
+    "prev_tab":          ("←",  "Previous Tab"),
+    "scroll_up":         ("↑",  "Scroll Up"),
+    "scroll_down":       ("↓",  "Scroll Down"),
+    "mission_control":   ("⬆",  "Mission Control"),
+    "next_space":        ("⇥",  "Next Space"),
+    "prev_space":        ("⇤",  "Previous Space"),
 }
 
 
@@ -242,9 +247,15 @@ class GestureService:
         return (len(self._fps_times) - 1) / elapsed if elapsed > 0 else 0.0
 
     def _is_pinch(self, lm) -> bool:
+        # Scale-invariant: same threshold as GestureClassifier._is_pinch
+        scale_dx = lm[0].x - lm[9].x
+        scale_dy = lm[0].y - lm[9].y
+        scale = (scale_dx ** 2 + scale_dy ** 2) ** 0.5
+        if scale < 1e-6:
+            return False
         dx = lm[4].x - lm[8].x
         dy = lm[4].y - lm[8].y
-        return (dx ** 2 + dy ** 2) ** 0.5 < 0.05
+        return (dx ** 2 + dy ** 2) ** 0.5 < scale * 0.30
 
     def _is_fist(self, lm) -> bool:
         tips = [8, 12, 16, 20]
