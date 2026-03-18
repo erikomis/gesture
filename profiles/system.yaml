@@ -6,6 +6,7 @@ thumb_up:    brightness_up
 thumb_down:  brightness_down
 point_right: next_tab
 point_left:  prev_tab
-victory:     switch_profile
+point_up:    scroll_up
 rock:        open_browser
+victory:     switch_profile
 pinch:       mouse_mode_on

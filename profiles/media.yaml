@@ -6,5 +6,7 @@ thumb_up:    volume_up
 thumb_down:  volume_down
 point_right: next_track
 point_left:  prev_track
+point_up:    scroll_up
+rock:        scroll_down
 victory:     switch_profile
 pinch:       mouse_mode_on

@@ -1,0 +1,12 @@
+_name: "Workspace"
+
+open_hand:   mission_control
+thumb_up:    prev_space
+thumb_down:  next_space
+point_right: next_tab
+point_left:  prev_tab
+point_up:    scroll_up
+rock:        scroll_down
+fist:        screenshot
+victory:     switch_profile
+pinch:       mouse_mode_on
